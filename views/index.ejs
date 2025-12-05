@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head id="topo"> <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Página inicial do portal de notícias, com os destaques e as últimas novidades em tecnologia, esportes e finanças.">
+    <meta name="keywords" content="notícias, tecnologia, esportes, finanças, atualidades">
+
+    <title>Página Inicial | Nosso Portal</title>
+    <link rel="stylesheet" href="/css/style.css"> 
+</head>
+<body>
+    <header>
+        <div>
+            <p>LOGO</p>
+        </div>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Início</a></li> 
+            <li><a href="noticias.html">Notícias</a></li>
+            <li><a href="contato.html">Contato</a></li>
+        </ul>
+    </nav>
+
+    <form action="/" method="GET" class="barra-pesquisa">
+<input type="text" name="q" placeholder="Buscar notícias..." required />
+<button type="submit">Pesquisar</button>
+</form>
+        
+        <section class="hero">
+            <h1>Campanha com Sydney Sweeney trouxe 1 milhão de novos clientes, diz CEO da American Eagle</h1>
+            <p>Em entrevista ao Wall Street Journal, executivo defendeu os anúncios e disse que não recuaria diante da polêmica</p>
+            <img src="https://classic.exame.com/wp-content/uploads/2025/08/ssss.jpg?ims=750x/filters:quality(85):format(webp)" alt="Imagem de destaque do site, representando notícias" width="1200" height="400">
+        </section>
+<!-- INÍCIO DO LOOP: Para cada notícia na lista... -->
+<% noticias.forEach(function(item) { %>
+<article class="card-noticia">
+<!-- Lógica da Imagem: Se não tiver foto na API, usa uma padrão -->
+<img
+src="<%= item.urlToImage || '/img/padrao.jpg' %>"
+alt="Imagem da notícia"
+onerror="this.src='/img/padrao.jpg'"
+/>
+<div class="conteudo">
+<h3><%= item.title %></h3>
+<!-- Descrição (limita caso venha vazio) -->
+<p><%= item.description || 'Sem descrição disponível.' %></p>
+<!-- Link para a notícia original -->
+<a href="<%= item.url %>" target="_blank" class="botao">Ler Completa</a>
+</div>
+</article>
+<% }); %>
+<!-- FIM DO LOOP -->
+        <section class="grid-noticias"> 
+            <h2>Últimas Notícias (Grid)</h2>
+            
+            <article class="noticia-card">
+                <h3>Starbucks esclarece regra após barista se recusar a escrever nome de Charlie Kirk em copo</h3>
+                <picture>
+                    <img src="https://classic.exame.com/wp-content/uploads/2025/07/GettyImages-81811828.jpg?ims=750x/filters:quality(85):format(webp)" alt="Starbucks logo foto" width="300" height="200">
+                </picture>
+                <p>O posicionamento oficial afirma que nomes políticos são permitidos nos pedidos — desde que não venham acompanhados de slogans ou frases de cunho político.</p>
+                <a href="noticias.html">Leia Mais na Página de Notícias</a>
+            </article>
+            
+            <article class="noticia-card">
+                <h4>Discussão sobre cannabis deve ser norteada apenas por elementos técnicos</h4> 
+                <img src="https://classic.exame.com/wp-content/uploads/2021/09/cannabis-4.jpg?ims=750x/filters:quality(85):format(webp)" alt="cannabis" width="300" height="200">
+                <p> Cannabis: debate precisa ser técnico, não moral. Uso medicinal é diferente e pode gerar lucro ao Brasil.</p>
+                <a href="#topo">Ir para o Topo da Página (Link Âncora Interno)</a> 
+            </article>
+
+            <article class="noticia-card">
+                <h5>Presidente da Coreia do Sul sugere proibir carne de cachorro no país</h5> 
+                <img src="https://classic.exame.com/wp-content/uploads/2021/09/users_iqjwhbfdfxiu_i0pmw48hkpdk_v0_pi0tfsqn_n8sipbzgcjyqllw_-1x-1-e1524525373338.jpg?ims=750x/filters:quality(85):format(webp)" alt="Presidente da coreia" width="300" height="200">
+                <p>Tradição ameaçada? Moon Jae-in, que adora cães, diz que "chegou a hora" de a prática tradicional acabar</p>
+                <a href="noticias.html">Veja todas as Notícias</a>
+            </article>
+            
+            <article class="noticia-card">
+                <h6>Daniel Craig diz que James Bond não deve ser interpretado por uma mulher</h6>
+                <img src="https://classic.exame.com/wp-content/uploads/2021/09/CULTURA-1.jpg?ims=750x/filters:quality(85):format(webp)" alt="Prato de salada colorida" width="300" height="200">
+                <p>O ator se despede do papel de espião em “007 – No Time To Die”, que estreia em 30 de setembro, mas não quer ver uma mulher como sua sucessora</p>
+                <a href="noticias.html">Leia Mais</a>
+            </article>
+            
+            <article class="noticia-card">
+                <h4>Lollapalooza dos EUA veta rapper DaBaby por comentários sobre a aids</h4>
+                <picture>
+                    <img src="https://i.scdn.co/image/ab6761610000e5ebbd6918901c1714560669f570" alt="Prato de salada colorida" width="300" height="200">
+                    <source srcset="img/noticia5-otimizado.webp" type="image/webp"> 
+                   
+                </picture>
+                <p>DaBaby provocou indiganação durante um show no final de julho, quando foi acusado de espalhar desinformação sobre o vírus HIV e a aids</p>
+                <a href="noticias.html">Lollapalooza Notícias</a>
+            </article>
+            
+            <article class="noticia-card">
+                <h3>Xuxa é criticada ao dizer "queria ser negra na próxima vida" a Taís Araújo</h3>
+                <img src="https://classic.exame.com/wp-content/uploads/2020/07/GettyImages-619354072-1.jpg?ims=750x/filters:quality(85):format(webp)" alt="Mapa mundial em tons azuis" width="300" height="200">
+                <p>Surpresa, Taís respondeu: "Quer mesmo? Ser preta não é mole não. Depois te conto o que é vir preta nesse país e nesse mundo"</p>
+                <a href="noticias.html">Leia a Análise Completa</a>
+            </article>
+
+        </section>
+
+        <aside>
+            <h3>Destaques Patrocinados</h3>
+            <p>Anúncio de produto relacionado.</p>
+        </aside>
+
+    
+
+    <footer>
+        <p>&copy; 2025 Nosso Portal de Notícias. Todos os direitos reservados.</p>
+        <p><a href="contato.html">Entre em Contato</a></p>
+    </footer>
+</body>
+</html>
+
+
